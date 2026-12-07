@@ -332,7 +332,7 @@ def main():
                 last_read = now
             if listener is None:
                 try:
-                    listener = probe.DesktopListener()
+                    listener = probe.DesktopListener(database)
                     subscribed.clear()
                 except OSError as error:
                     diagnostics.event("ipc_error", error=error)

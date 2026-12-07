@@ -46,6 +46,13 @@ run `Set-USB-HelperStartup.ps1 -Remove` from that old checkout. Remove any
 manually created CYD startup shortcut too. Keep the new folder at its installed
 location.
 
+When replacing the older CrowesNest setup with this helper, also check the current
+user's Windows sign-in startup entries for `SweetwaterCrowesNest`. An obsolete
+entry can start the old executable alongside the recovery task and take the USB
+port first. Back up that specific entry before removing it, and keep the recovery
+task pointed at the updated installation. A green USB connection alone does not
+confirm that the helper is receiving live desktop status.
+
 The task starts at sign-in with unlimited running time. Its supervisor restarts
 failed workers after two seconds. A worker that makes no progress for 45 seconds
 exits so recovery can restart it. Windows also retries a failed supervisor.
@@ -74,4 +81,4 @@ python scripts/build_windows_helper.py
 
 The builder runs the packaged help and read-only smoke checks, includes runtime
 license notices, excludes local health data, and writes the ZIP and SHA-256
-checksum under `dist/windows/0.2.4`.
+checksum under `dist/windows/0.2.5`.
