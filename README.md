@@ -49,6 +49,10 @@ The goal is to reuse the existing CYD firmware, card layout and USB protocol whe
 
 ## Get the latest version
 
+The upcoming **0.2.5** helper restores live colors on newer Codex desktops using
+the current local app-tools connection. See the [compatibility release notes](docs/releases/v0.2.5.md)
+for behavior, validation and upgrade precautions. This change requires no firmware flash.
+
 Version **0.2.4** automatically returns the monitor to page 1 when a followed local chat enters **Working** or **Needs you**. Repeated updates in the same state leave manual paging alone. This is a helper-only update; no firmware flash or Bluetooth re-pairing is required. See the [release notes](docs/releases/v0.2.4.md).
 
 Download the source ZIP from [the latest release](https://github.com/boilermanc/codex-cyd-dashboard/releases/latest), or update your clean clone from `main`. Existing users: stop the helper, run `git pull --ff-only`, then restart `Start-USB-Helper.ps1` with your usual port and optional device ID. If you have local edits, preserve them before updating. ZIP users should extract into a new folder and follow the Python environment setup below. Version 0.2.1 adds optional Windows sign-in startup; see [release notes](docs/releases/v0.2.1.md). No firmware update is needed when upgrading from v0.2.0. Version 0.2.0 adds visible stale-status age and requires updating both the helper and firmware: stop the helper, update the source, build and flash the intended CYD using the installation steps below, then restart the helper. The earlier v0.1.0 diagnostics-only update did not require reflashing.
@@ -122,6 +126,16 @@ Page 1 prioritizes Needs you, then Working. The helper returns there when a chat
 Agents: chat cards and paging. Actions: upstream BLE shortcuts for Fast, approval, rejection, fork, microphone and send. Navigate: BLE navigation/dial controls. Configure those bindings in Codex Micro settings after Bluetooth pairing. The helper never sends prompts or approvals. BOOT short-press rotates the display 180 degrees. BOOT long-press starts touch calibration. The current dashboard keeps the screen awake at full brightness.
 
 ## Compatibility and privacy
+
+Newer Codex desktops that no longer expose `codex-ipc` use the helper's local
+app-tools fallback. It polls chat status metadata, including approval/input flags,
+without requesting chat turns or sending chat actions. A real local chat/turn
+context is read from the configured Codex home for these desktop requests; rollout
+contents are never saved. The fallback is also an undocumented desktop interface
+and can change with app updates. Unknown/unloaded status stays Unknown. Local
+read receipts supply unread state for Done cards when the response omits it;
+without either source, idle chats stay Idle. If multiple app-tools endpoints are
+found, the helper fails closed instead of choosing a desktop arbitrarily.
 
 This is an unofficial extension of [roflsunriz/esp32-codex-notifications](https://github.com/roflsunriz/esp32-codex-notifications), based on commit `a96b80c5b8375aa347bed1826807d5c3b4b89b28`. It uses an undocumented local Codex IPC pipe and a read-only `state_5.sqlite` connection, tested against desktop 26.1007.2314.0. Future app updates may require changes.
 
